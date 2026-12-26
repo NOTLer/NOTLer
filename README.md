@@ -4,11 +4,23 @@
 
 ![PyTorch](https://img.shields.io/badge/PyTorch-B34224?style=flat-square) ![Python](https://img.shields.io/badge/Python-285780?style=flat-square) ![FastAPI](https://img.shields.io/badge/FastAPI-00796B?style=flat-square) ![Docker](https://img.shields.io/badge/Docker-1466AD?style=flat-square) ![TensorFlow](https://img.shields.io/badge/TensorFlow-B74B00?style=flat-square)
 
-## Избранные проекты
+## [Лесополосы на снимках Sentinel-2](https://github.com/NOTLer/shelterbelt-mapping)
 
-**[Лесополосы на снимках Sentinel-2](https://github.com/NOTLer/shelterbelt-mapping)** · U-Net выделяет лесополосы между полями. Результат можно открыть в QGIS и сопоставить с таблицей площадей, ширины и NDVI.
+Веб-приложение для инвентаризации лесополос между полями. Загрузите несколько спутниковых снимков, чтобы найти лесополосы, оценить их размеры и выбрать участки для обследования по индексу растительности NDVI.
 
-[![Снимок, маска лесополосы и NDVI](https://raw.githubusercontent.com/NOTLer/shelterbelt-mapping/main/docs/overview.png)](https://github.com/NOTLer/shelterbelt-mapping)
+[![Реестр лесополос с фильтрами по площади, NDVI и состоянию растительности](https://raw.githubusercontent.com/NOTLer/shelterbelt-mapping/main/docs/catalog.png)](https://github.com/NOTLer/shelterbelt-mapping)
+
+### Как снимок превращается в карточку участка
+
+1. **Подготовка данных.** Скрипт объединяет каналы Sentinel-2 в GeoTIFF и вычисляет NDVI по красному и ближнему инфракрасному каналам.
+2. **Поиск лесополос.** U-Net обрабатывает снимок окнами 512 × 512 пикселей. Программа объединяет соседние пиксели маски и рассчитывает для каждого участка координаты центра, площадь, длину и примерную ширину.
+3. **Проверка на карте.** В реестре можно отобрать участки по площади и NDVI, сравнить исходный снимок, маску и растительность в одном масштабе, а затем открыть координаты на карте.
+
+Для локальной работы реестр использует SQLite, для хранения в PostgreSQL достаточно указать адрес базы. Данные доступны через HTTP API. Из командной строки можно обучить модель на своей разметке и выгрузить результаты в GeoTIFF и CSV для работы в QGIS.
+
+**[Код и инструкция по запуску](https://github.com/NOTLer/shelterbelt-mapping#readme)** · [Веса U-Net и релиз v2.0.0](https://github.com/NOTLer/shelterbelt-mapping/releases/tag/v2.0.0)
+
+## Другие проекты
 
 **[city-response](https://github.com/NOTLer/city-response)** · Диспетчеризация городских инцидентов. Микросервисы координируют обработку заявки через Saga. Для локального запуска используется Docker Compose, для сборки и доставки — GitHub Actions.
 
